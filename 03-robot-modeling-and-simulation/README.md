@@ -1,4 +1,4 @@
-# 03 - 机器人建模与仿真
+# 03 - Robot Modeling and Simulation
 
 > URDF/Xacro 机器人模型 + Gazebo 物理仿真
 

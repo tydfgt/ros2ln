@@ -1,4 +1,4 @@
-# 04 - 传感器与数据采集
+# 04 - Sensors and Data Acquisition
 
 > 激光雷达、IMU、编码器 — 将物理传感器接入 ROS2
 

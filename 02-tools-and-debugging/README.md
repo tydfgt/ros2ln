@@ -1,4 +1,4 @@
-# 02 - 常用工具与调试
+# 02 - Tools and Debugging
 
 > rqt、rviz2、ros2 bag、launch — 开发调试必备工具
 

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROS2 小车驱动 — 电气工程师学习路线</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card: #161b22;
+            --border: #30363d;
+            --text: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent: #58a6ff;
+            --green: #3fb950;
+            --orange: #d29922;
+            --red: #f85149;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        #content h1 { font-size: 2rem; margin: 1.5rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: .5rem; }
+        #content h2 { font-size: 1.5rem; margin: 1.5rem 0 .75rem; border-bottom: 1px solid var(--border); padding-bottom: .3rem; color: var(--accent); }
+        #content h3 { font-size: 1.2rem; margin: 1rem 0 .5rem; color: var(--green); }
+        #content p { margin: .5rem 0; }
+        #content a { color: var(--accent); text-decoration: none; }
+        #content a:hover { text-decoration: underline; }
+        #content ul, #content ol { margin: .5rem 0 .5rem 1.5rem; }
+        #content li { margin: .25rem 0; }
+        #content blockquote {
+            border-left: 4px solid var(--accent);
+            background: var(--card);
+            padding: .75rem 1rem;
+            margin: .75rem 0;
+            border-radius: 0 6px 6px 0;
+            color: var(--text-muted);
+        }
+        #content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: .75rem 0;
+            font-size: .9rem;
+        }
+        #content th, #content td {
+            border: 1px solid var(--border);
+            padding: .5rem .75rem;
+            text-align: left;
+        }
+        #content th { background: var(--card); color: var(--accent); }
+        #content tr:nth-child(even) { background: var(--card); }
+        #content code {
+            background: var(--card);
+            padding: .15rem .4rem;
+            border-radius: 4px;
+            font-size: .85rem;
+            font-family: "Fira Code", Consolas, monospace;
+        }
+        #content pre {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: .75rem 0;
+        }
+        #content pre code { background: none; padding: 0; }
+        #content hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+        #content img { max-width: 100%; }
+        .mermaid { background: var(--card); border-radius: 6px; padding: 1rem; margin: .75rem 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="content">Loading...</div>
+    </div>
+    <script>
+        marked.setOptions({ breaks: true, gfm: true });
+
+        async function render() {
+            const resp = await fetch('README.md');
+            const md = await resp.text();
+            document.getElementById('content').innerHTML = marked.parse(md);
+            mermaid.initialize({ theme: 'dark', startOnLoad: false });
+            await mermaid.run({ querySelector: '.language-mermaid' });
+        }
+        render();
+    </script>
+</body>
+</html>

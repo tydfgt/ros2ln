@@ -1,4 +1,4 @@
-# 07 - 综合项目：小车实战 🏁
+# 07 - Integrated Project: Robot Car 🏁
 
 > 全栈集成，让真实小车跑起来！双平台协同作战
 

@@ -7,15 +7,16 @@
 
 ---
 
-## 🖥️ 当前开发环境
+## 🖥️ 双平台开发环境
 
-| 项目 | 详情 |
-|------|------|
-| 操作系统 | Ubuntu 22.04 LTS (ARM64) |
-| ROS2 发行版 | **Humble Hawksbill** (LTS) |
-| Python 版本 | 3.10.12 |
-| 架构 | aarch64 (树莓派/Jetson) |
-| 工作空间 | `~/ros2_ws`（待创建） |
+| 项目 | x86 (当前机器) | ARM (另一台机器) |
+|------|----------------|------------------|
+| 操作系统 | Ubuntu 22.04 LTS (x86_64) | Ubuntu 22.04 LTS (ARM64) |
+| ROS2 发行版 | **Humble Hawksbill** (LTS) | **Humble Hawksbill** (LTS) |
+| Python 版本 | 3.10.12 | 3.10.12 |
+| 架构 | x86_64 (PC/虚拟机) | aarch64 (树莓派/Jetson) |
+| 工作空间 | `~/ros2_ws`（待创建） | `~/ros2_ws`（待创建） |
+| 当前状态 | ✅ 当前在此操作 | ⬜ 交替切换 |
 
 ---
 
@@ -23,14 +24,14 @@
 
 | 章节 | 主题 | 预计学时 | 核心技能 |
 |------|------|----------|----------|
-| [00](00-基础环境搭建/) | 基础环境搭建 | 4h | ROS2安装确认、工作空间、colcon构建 |
-| [01](01-ROS2核心概念/) | ROS2核心概念 | 6h | 节点/话题/服务/动作、DDS通信 |
-| [02](02-常用工具与调试/) | 常用工具与调试 | 4h | rqt、rviz2、ros2 bag、launch文件 |
-| [03](03-机器人建模与仿真/) | 机器人建模与仿真 | 6h | URDF/Xacro、Gazebo仿真 |
-| [04](04-传感器与数据采集/) | 传感器与数据采集 | 6h | 激光雷达/IMU/编码器ROS2驱动 |
-| [05](05-电机驱动与控制/) | 电机驱动与控制 | 8h | 差速驱动、PID控制、PWM/串口通信 |
-| [06](06-导航与路径规划/) | 导航与路径规划 | 8h | Navigation2、SLAM、路径规划 |
-| [07](07-综合项目-小车实战/) | 综合项目-小车实战 | 10h+ | 全栈集成、实车调试、参数调优 |
+| [00](00-environment-setup/) | 基础环境搭建 | 4h | ROS2安装确认、工作空间、colcon构建 |
+| [01](01-ros2-core-concepts/) | ROS2核心概念 | 6h | 节点/话题/服务/动作、DDS通信 |
+| [02](02-tools-and-debugging/) | 常用工具与调试 | 4h | rqt、rviz2、ros2 bag、launch文件 |
+| [03](03-robot-modeling-and-simulation/) | 机器人建模与仿真 | 6h | URDF/Xacro、Gazebo仿真 |
+| [04](04-sensors-and-data-acquisition/) | 传感器与数据采集 | 6h | 激光雷达/IMU/编码器ROS2驱动 |
+| [05](05-motor-drive-and-control/) | 电机驱动与控制 | 8h | 差速驱动、PID控制、PWM/串口通信 |
+| [06](06-navigation-and-path-planning/) | 导航与路径规划 | 8h | Navigation2、SLAM、路径规划 |
+| [07](07-integrated-project-robot-car/) | 综合项目-小车实战 | 10h+ | 全栈集成、实车调试、参数调优 |
 
 ---
 
@@ -51,14 +52,14 @@
 
 ```mermaid
 graph TD
-    A[00-基础环境搭建] --> B[01-ROS2核心概念]
-    B --> C[02-常用工具与调试]
-    B --> D[03-机器人建模与仿真]
-    D --> E[04-传感器与数据采集]
-    E --> F[05-电机驱动与控制]
+    A[00-environment-setup] --> B[01-ros2-core-concepts]
+    B --> C[02-tools-and-debugging]
+    B --> D[03-robot-modeling-and-simulation]
+    D --> E[04-sensors-and-data-acquisition]
+    E --> F[05-motor-drive-and-control]
     C --> F
-    F --> G[06-导航与路径规划]
-    G --> H[07-综合项目-小车实战]
+    F --> G[06-navigation-and-path-planning]
+    G --> H[07-integrated-project-robot-car]
 
     style A fill:#4CAF50,color:#fff
     style H fill:#FF5722,color:#fff
@@ -118,35 +119,35 @@ graph TD
 ```
 ros2/
 ├── README.md                      ← 你在这里（总文档）
-├── 00-基础环境搭建/
+├── 00-environment-setup/
 │   ├── README.md                  ← 章节说明（平台差异）
 │   ├── arm/                       ← 树莓派/Jetson 实车部署笔记
 │   └── x86/                       ← PC/虚拟机 开发仿真笔记
-├── 01-ROS2核心概念/
+├── 01-ros2-core-concepts/
 │   ├── README.md
 │   ├── arm/                       ← 实车验证概念
 │   └── x86/                       ← PC 上跑示例 + 可视化
-├── 02-常用工具与调试/
+├── 02-tools-and-debugging/
 │   ├── README.md
 │   ├── arm/                       ← 命令行工具为主
 │   └── x86/                       ← 完整 GUI 工具链
-├── 03-机器人建模与仿真/
+├── 03-robot-modeling-and-simulation/
 │   ├── README.md
 │   ├── arm/                       ← 模型文件 + 轻量仿真
 │   └── x86/                       ← Gazebo 完整仿真
-├── 04-传感器与数据采集/
+├── 04-sensors-and-data-acquisition/
 │   ├── README.md
 │   ├── arm/                       ← 直连硬件 GPIO/I2C/SPI
 │   └── x86/                       ← 仿真传感器 + 数据回放
-├── 05-电机驱动与控制/
+├── 05-motor-drive-and-control/
 │   ├── README.md
 │   ├── arm/                       ← 真实电机 PWM/串口控制
 │   └── x86/                       ← Gazebo 仿真驱动
-├── 06-导航与路径规划/
+├── 06-navigation-and-path-planning/
 │   ├── README.md
 │   ├── arm/                       ← 实车 Nav2 部署
 │   └── x86/                       ← Gazebo 仿真验证
-└── 07-综合项目-小车实战/
+└── 07-integrated-project-robot-car/
     ├── README.md
     ├── arm/                       ← 实车集成部署笔记
     └── x86/                       ← 开发调试笔记

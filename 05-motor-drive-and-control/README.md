@@ -1,4 +1,4 @@
-# 05 - 电机驱动与控制
+# 05 - Motor Drive and Control
 
 > 差速驱动模型、PID 控制、PWM — 电气工程师的核心优势章节 ⚡
 

@@ -1,4 +1,4 @@
-# 06 - 导航与路径规划
+# 06 - Navigation and Path Planning
 
 > Navigation2 框架 — 让小车自主移动
 
