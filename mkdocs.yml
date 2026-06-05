@@ -4,6 +4,8 @@ site_author: cedar
 repo_url: https://github.com/tydfgt/ros2ln
 repo_name: tydfgt/ros2ln
 edit_uri: ""
+docs_dir: "."
+site_dir: site
 
 theme:
   name: material
@@ -57,6 +59,11 @@ markdown_extensions:
 plugins:
   - search:
       lang: zh
+  - exclude:
+      glob:
+        - "00-environment-setup/testcedar/*"
+        - "*.html"
+        - ".markdownlint.json"
 
 nav:
   - 首页: index.md

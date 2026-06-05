@@ -30,7 +30,7 @@ jobs:
 
       - name: Install MkDocs
         run: |
-          pip install mkdocs-material
+          pip install mkdocs-material mkdocs-exclude
 
       - name: Build site
         run: mkdocs build
