@@ -1,25 +1,35 @@
-# 00 - Environment Setup
+# 00 - 基础环境搭建
 
-> 确认 ROS2 环境、创建工作空间、理解 colcon 构建系统
-
-## 🖥️ 双平台说明
-
-| 平台 | 用途 | 本机状态 |
-|------|------|----------|
-| [arm/](arm/) | 树莓派 / Jetson — 实车部署 | ⬜ 另一台机器 |
-| [x86/](x86/) | PC / 虚拟机 — 开发仿真 | ✅ 当前机器 |
+> 确认 ROS2 环境、安装 Gazebo、创建工作空间、理解 colcon 构建系统
 
 ## 📝 学习内容
 
-- [ ] 确认 ROS2 Humble 安装完整性（arm ⬜ / x86 ✅）
+- [ ] 确认 ROS2 Humble 安装完整性
 - [ ] source 环境变量原理
+- [ ] 安装 Gazebo 仿真环境
 - [ ] 创建 ros2_ws 工作空间
 - [ ] colcon build 构建流程
 - [ ] package 的创建与结构
+- [ ] 在 Gazebo 中运行第一个仿真场景
 
-### 平台差异要点
+## 🔧 关键步骤
 
-- **ARM**: 注意 apt 源的兼容性，部分包可能需要源码编译
-- **x86**: 可安装 Gazebo 进行仿真；ARM 上 Gazebo 性能较差
+### 安装 Gazebo
+
+```bash
+# 安装 Gazebo 与 ROS2 集成包
+sudo apt install ros-humble-gazebo-ros-pkgs
+
+# 验证安装
+gazebo --version
+```
+
+### 创建工作空间
+
+```bash
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws
+colcon build --symlink-install
+```
 
 > 📌 学习笔记将在此记录...
