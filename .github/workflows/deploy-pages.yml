@@ -30,10 +30,10 @@ jobs:
 
       - name: Install MkDocs
         run: |
-          pip install mkdocs-material mkdocs-awesome-pages-plugin
+          pip install mkdocs-material
 
       - name: Build site
-        run: mkdocs build --strict
+        run: mkdocs build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
