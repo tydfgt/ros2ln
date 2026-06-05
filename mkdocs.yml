@@ -4,8 +4,6 @@ site_author: cedar
 repo_url: https://github.com/tydfgt/ros2ln
 repo_name: tydfgt/ros2ln
 edit_uri: ""
-docs_dir: "."
-site_dir: site
 
 theme:
   name: material
@@ -20,7 +18,6 @@ theme:
     - toc.follow
     - search.suggest
     - content.code.copy
-    - content.code.annotate
   palette:
     - scheme: default
       primary: indigo
@@ -43,10 +40,8 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.highlight:
-      anchor_linenums: true
+  - pymdownx.highlight
   - pymdownx.inlinehilite
-  - pymdownx.snippets
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.emoji:
@@ -54,16 +49,10 @@ markdown_extensions:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - toc:
       permalink: true
-      toc_depth: 3
 
 plugins:
   - search:
       lang: zh
-  - exclude:
-      glob:
-        - "00-environment-setup/testcedar/*"
-        - "*.html"
-        - ".markdownlint.json"
 
 nav:
   - 首页: index.md
@@ -71,17 +60,3 @@ nav:
     - 练习文档: 00-environment-setup/练习文档.md
     - ROS 发展历程: 00-environment-setup/ROS发展历程与为什么用ROS.md
     - Gazebo 历史: 00-environment-setup/Gazebo历史与演进.md
-  - 01 ROS2 核心概念:
-    - 概述: 01-ros2-core-concepts/README.md
-  - 02 常用工具与调试:
-    - 概述: 02-tools-and-debugging/README.md
-  - 03 机器人建模与仿真:
-    - 概述: 03-robot-modeling-and-simulation/README.md
-  - 04 传感器与数据采集:
-    - 概述: 04-sensors-and-data-acquisition/README.md
-  - 05 电机驱动与控制:
-    - 概述: 05-motor-drive-and-control/README.md
-  - 06 导航与路径规划:
-    - 概述: 06-navigation-and-path-planning/README.md
-  - 07 综合项目-小车实战:
-    - 概述: 07-integrated-project-robot-car/README.md

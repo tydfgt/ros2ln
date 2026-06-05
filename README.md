@@ -9,13 +9,37 @@
 
 ## 🖥️ 开发环境
 
-| 项目 | 配置 |
+> 📄 完整说明见 [开发环境说明文档](开发环境说明文档.md)
+
+### 硬件配置
+
+| 项目 | 详情 |
 |------|------|
-| 操作系统 | Ubuntu 22.04 LTS (x86_64) |
-| ROS2 发行版 | **Humble Hawksbill** (LTS) |
-| Python 版本 | 3.10.12 |
-| 仿真平台 | Gazebo Classic / Ignition |
-| 工作空间 | `~/ros2_ws` |
+| **CPU** | Intel Core i7-12700H (14 核 20 线程, 最高 4.7GHz) |
+| **内存** | 16 GB |
+| **GPU** | NVIDIA GeForce RTX 3060 (6 GB VRAM) |
+| **硬盘** | 512 GB NVMe SSD |
+
+### 系统与核心软件
+
+| 项目 | 版本 |
+|------|------|
+| 操作系统 | Ubuntu 22.04 LTS (Jammy) |
+| ROS2 | Humble Hawksbill (LTS) |
+| Python | 3.10.12 |
+| GCC / G++ | 11.4.0 |
+| CMake | 3.22.1 |
+| Git | 2.34.1 |
+| VS Code | 1.122.1 |
+| 仿真平台 | Gazebo (待安装) |
+
+### Shell 环境
+
+```bash
+# ~/.bashrc 中的关键配置
+source /opt/ros/humble/setup.bash
+source ~/ros2_ws/install/setup.bash   # 工作空间创建后生效
+```
 
 ---
 
@@ -96,15 +120,19 @@ graph TD
 
 ---
 
-## 📦 软件版本（本机已确认）
+## 📦 环境确认清单
 
 | 软件 | 版本 | 状态 |
 |------|------|------|
 | Ubuntu | 22.04 LTS (Jammy) | ✅ 已安装 |
-| ROS2 | Humble Hawksbill | ✅ 已安装 |
+| ROS2 Humble | `ros-humble-*` | ✅ 已安装 |
 | Python | 3.10.12 | ✅ 已安装 |
-| Gazebo | 待安装 | ⬜ 待安装 |
-| colcon | 待确认 | ⬜ 待确认 |
+| GCC / G++ | 11.4.0 | ✅ 已安装 |
+| CMake | 3.22.1 | ✅ 已安装 |
+| Git | 2.34.1 | ✅ 已安装 |
+| VS Code | 1.122.1 | ✅ 已安装 |
+| Gazebo | `ros-humble-gazebo-ros-pkgs` | ⬜ 待安装 |
+| colcon | `python3-colcon-*` | ⬜ 待确认 |
 
 ---
 
@@ -114,6 +142,7 @@ graph TD
 ros2learning/
 ├── README.md                      ← 你在这里（总文档）
 ├── index.html                     ← Gitee Pages 首页
+├── 开发环境说明文档.md              ← 本机开发环境完整说明
 ├── 00-environment-setup/          ← 环境搭建笔记
 ├── 01-ros2-core-concepts/         ← 核心概念笔记
 ├── 02-tools-and-debugging/        ← 调试工具笔记
