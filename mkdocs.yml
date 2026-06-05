@@ -19,12 +19,19 @@ theme:
     - search.suggest
     - content.code.copy
   palette:
+    # 跟随系统自动切换
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: 跟随系统
+    # 浅色模式
     - scheme: default
       primary: indigo
       accent: indigo
       toggle:
         icon: material/brightness-7
         name: 切换深色模式
+    # 深色模式
     - scheme: slate
       primary: indigo
       accent: indigo
