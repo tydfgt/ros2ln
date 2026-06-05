@@ -61,6 +61,9 @@ plugins:
   - search:
       lang: zh
 
+extra_javascript:
+  - javascripts/time.js
+
 nav:
   - 首页: index.md
   - 00 基础环境搭建:
